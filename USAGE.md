@@ -1,90 +1,115 @@
-# Campus Repo Knowledge 使用说明
+# Campus Repo Knowledge 使用说明（v7）
 
-`campus-repo-knowledge` 在代码仓的 `.repo-knowledge/` 中建立一套面向团队成员和 Agent 的中文开发手册。目标不是“告诉你代码在哪”，而是让只懂开发语言、第一次接触服务的人仅凭文档理解一个业务，并能安全地开始开发。
+`campus-repo-knowledge` 在目标代码仓的 `.repo-knowledge/` 中建立一套面向人类开发者与 Agent 的 **v7 中文分层工程知识库**。目标不是生成“代码文件清单”，而是让只懂开发语言、首次接触仓库的人不先全仓搜源码就能理清业务、流程、规则、核心实现与安全改动方式。
 
-## 安装
+## 安装与 `<skill>` 路径约定
 
-```powershell
+```bash
+# Claude Code 示例
+git clone https://github.com/Deathcup/campus-repo-knowledge.git ~/.claude/skills/campus-repo-knowledge
+
+# Codex 示例（PowerShell）
 git clone https://github.com/Deathcup/campus-repo-knowledge.git "$env:USERPROFILE\.codex\skills\campus-repo-knowledge"
 ```
 
-安装后在新任务中调用 `$campus-repo-knowledge`。
+> **`<skill>` 统一定义**：所有文档与命令示例中的 `<skill>` 均指**实际加载到的 `SKILL.md` 所在目录**（如 `~/.claude/skills/campus-repo-knowledge/`）。若经过移动、重命名或软链接，以实际加载到的 `SKILL.md` 所在目录为准，切勿猜测路径。
 
-## 初始化示例
+脚本基于 Python 3.10+ 纯标准库，零第三方依赖，兼容 Windows 与 macOS/Linux bash。若 `python` 不在 PATH，可依次尝试 `py -3` 或 `python3`。
 
-```text
-请使用 $campus-repo-knowledge 初始化当前仓库。
-按项目总览、子系统总览、业务模块开发手册建立分层知识库。生成时完整调查每个模块，不限制 token：前端写清用户流程、根 View、重要组件树和职责、状态、交互、API 协作与边界；后端写清业务用例、规则分支、实现步骤、查询/计算、数据变化、事务并发、外部副作用与失败恢复。加入针对当前仓库的开发指南和测试排障方法。不要把路由、接口表、类名或文件清单当成完成。最后运行 doctor --strict，并仅凭文档做新人上手验收。
-```
-
-产物结构：
+## v7 产物结构
 
 ```text
 .repo-knowledge/
-  INDEX.md
-  systems/
-    backend/
-      overview.md
-      modules/
-        logs/
-          overview.md
-          business-rules.md
-          interface-query.md
-          interface-export.md
-          development.md
-    frontend/
-      overview.md
-      modules/
-        log-search/
-          overview.md
-          page-list.md
-          page-detail.md
-          components-and-state.md
-          development.md
-  features/
-  decisions/
-  inventory/
-    module-map.json
-  inbox/
+  总览.md                         # 根目录唯一入口
+  设备管理服务/                    # 单模块服务：直接平铺，无服务总览
+    总览.md                       # 仅做地图（4 节、≤12000 字符）
+    接口速查.md                    # 后端必有：全部对外入口 + 简单接口说明
+    创建设备台账.md                 # 中文命名核心接口详解（原 post-* 改名）
+    设备上线审批流程.md              # 中文命名跨接口长流程
+    业务规则.md
+    数据模型.md
+    开发指南.md
+  设备升级服务/                    # 多模块服务：服务总览 + 模块子目录
+    服务总览.md
+    后端/
+      任务调度/
+        总览.md
+        接口速查.md
+        发起批量升级.md
+        业务规则.md
+        数据模型.md
+        开发指南.md
+    前端/
+      升级控制台/
+        总览.md
+        升级任务列表页.md           # 中文命名页面详解（原 page-* 改名）
+        组件与状态.md               # 前端必有
+        开发指南.md
+  公共组件库/                      # 多服务共用库独立建目录
+    总览.md
+    能力详解.md
+    开发指南.md
+  工作区/
+    机械数据/
+      repo-map.md
+      navigation.json
+      module-map.json             # 四维配置：system-names / systems / system-merges / extra-systems
+      schema-version              # 7
+    需求档案/
+      YYYY-MM-DD-<标题>/{request,spec,implementation,verification}.md
+    决策记录/
+      0001-<标题>.md
+    同步收件箱/
+      sync-YYYY-MM-DD-HHMMSS.md
 ```
 
-## 查询示例
+## 初始化与四阶段执行流
 
 ```text
-请使用 $campus-repo-knowledge 查询后端日志 eslog/query 接口怎么实现。
-严格按 INDEX.md → 后端总览 → 日志模块开发手册渐进读取。先说明该业务服务谁、完整成功/失败流程和关键规则，再说明 eslog/query 的条件规范化、权限范围、查询构造、数据映射、异常、性能与测试。仅在核对文档新鲜度时打开手册链接的源码。
+请使用 $campus-repo-knowledge 初始化当前仓库的 v7 中文知识库。
+请严格按四阶段独立 reference 执行：
+1) 阶段 1 建库（references/bootstrap.md）：检测旧布局、运行 init、配置四维 module-map.json 并运行 scan --update；
+2) 阶段 2 调查（references/module-research.md）：深挖后端接口/流程/规则/数据与前端页面/组件树/状态/API；
+3) 阶段 3 回填（references/writing-guide.md）：一条链路只写一处，将 post-*/page-* 重命名为中文业务名并同步总览与接口速查链接；
+4) 阶段 4 门禁修复（references/doctor-repair.md）：运行 doctor 按错误类型修复直至输出“错误 0，警告 0”，并完成新人上手抽查。
 ```
 
-查询时先读根总览判断子系统，再读该子系统总览判断模块，最后从模块文档定位实现。只有上层无法路由时才使用机械关键词检索；查清后应补回缺失导航。
-
-## 维护示例
-
-开发完成后：
+## 分层查询示例
 
 ```text
-请使用 $campus-repo-knowledge 归档当前改动。结合最终 diff 和测试结果补全需求档案，更新受影响模块的接口与实现说明，并同步子系统和根总览。不要覆盖人工文档，完成后运行严格质量检查。
+请使用 $campus-repo-knowledge 查询后端日志 POST /eslog/query 接口怎么实现。
+严格按“总览.md →（服务总览.md →）模块总览.md → 接口速查/中文核心接口详解 → 源码核验”渐进读取，不要先全仓搜源码。先解释业务场景与规则，再说明完整实现链路、数据读写、异常与测试，最后核对链接的源码。
 ```
 
-未知改动同步：
+## 日常维护示例
 
-```text
-请使用 $campus-repo-knowledge 从 HEAD~5 同步知识库。按子系统和业务模块聚类变更，区分代码事实与需求意图推断，更新模块当前态、历史需求和必要决策。
+- **需求归档**：
+  ```text
+  请使用 $campus-repo-knowledge 归档当前需求改动：更新工作区/需求档案下的四件套与受影响模块的中文专题和总览，必要时沉淀工作区/决策记录，完成后运行 scan --update 与 doctor 至 0 错误 0 警告。
+  ```
+- **未知改动同步**：
+  ```text
+  请使用 $campus-repo-knowledge 从 HEAD~5 同步知识库：在工作区/同步收件箱生成清单，按服务和模块聚类 diff，区分源码事实与意图推断，更新对应文档并运行 doctor 验收。
+  ```
+
+## 常用命令速查
+
+```bash
+python <skill>/scripts/repo_knowledge.py init --repo <repo>
+python <skill>/scripts/repo_knowledge.py upgrade-layout --repo <repo>
+python <skill>/scripts/repo_knowledge.py scan --repo <repo> --update
+python <skill>/scripts/repo_knowledge.py context --repo <repo> --query "日志查询 eslog/query"
+python <skill>/scripts/repo_knowledge.py doctor --repo <repo>
+python <skill>/scripts/repo_knowledge.py new-feature --repo <repo> --title "增加日志导出"
+python <skill>/scripts/repo_knowledge.py archive --repo <repo> --feature <feature-dir> --summary "实现摘要" --files "path/a,path/b"
+python <skill>/scripts/repo_knowledge.py sync --repo <repo> --since HEAD~1
 ```
 
-## 验收重点
+## 验收重点（v7）
 
-- 根总览能明确选择前端、后端或其他子系统。
-- 子系统总览能通过业务词、接口路径和代码别名定位模块。
-- `inventory/module-map.json` 已把 Controller、Service、Mapper 等机械候选归并为稳定业务模块，没有技术层碎片模块。
-- 每个业务模块都有独立文档，不以技术层目录充当模块。
-- 每个业务模块都有自己的目录，至少包含 `overview.md` 和两份实现细节文档；只有 overview 视为失败。
-- 后端每个重要接口、消费者、任务或用例有独立实现文档；前端每个列表页、详情页、编辑页或独立 View 有独立页面文档。
-- `overview.md` 的实现细节导航能把问题精确路由到对应 `interface-*`、`use-case-*`、`page-*` 或 `feature-*` 文档。
-- 前端能看懂页面总体流程、根 View 如何编排、重要组件分别做什么、状态和 API 如何流动。
-- 后端能看懂业务用例、关键规则为何触发、核心计算/查询、数据变化、事务并发和副作用。
-- 文档先讲业务和规则，再给相对路径与符号证据；接口入参出参不能代替实现说明。
-- 新人能根据“开发指南”规划一个相邻改动，并知道如何运行、测试和排障。
-- 最终全库没有 `待补充`、`待调查`、`待核对`、`TODO`、`TBD` 或模板变量。
-- `doctor --strict` 输出“错误 0，警告 0”；v5 中即使不写 `--strict`，任何警告也会导致失败。
-
-脚本只负责建立结构、发现候选、输出分层查询路线和执行质量检查；完整知识必须由 Agent 阅读源码、构建配置和测试后写成。
+- **全中文业务命名与按需分层**：单模块服务平铺、多模块服务采用 `服务总览.md` + 模块子目录、`组/模块` 不造空组；无旧版 `INDEX.md`/`systems/`/`overview.md` 残留。
+- **四维 `module-map.json` 闭环**：无技术层碎片模块、无导航缺失模块、无映射外孤立目录。
+- **一条链路只写一处**：模块 `总览.md` 仅做 4 节地图（≤12000 非空白字符），导航表写明具体业务问题且不漏链。
+- **骨架清零与必备文档**：后端必有 `接口速查.md`，前端必有 `组件与状态.md`；所有 `post-*`/`page-*` 骨架已改中文名并同步总览与速查链接。
+- **深度证据与零占位**：专题达字数、表格、步骤与 `文件#符号` 锚点门槛；全库无 `待补充`、`待调查`、`待核对`、`TODO`、`TBD`、`implementation detail` 与模板变量。
+- **严格门禁**：`doctor` 始终严格（任何 error 或 warning 均返回非 0，`--strict` 仅为兼容参数），必须输出 `错误 0，警告 0` 并通过新人上手抽查。

@@ -1,4 +1,4 @@
 interface:
   display_name: "Campus Repo Knowledge"
-  short_description: "生成逐页面逐接口、可渐进追踪实现的深度代码仓知识库"
-  default_prompt: "使用 $campus-repo-knowledge 为当前仓库生成实现级分层知识库：模块 overview 精确链接每个页面、接口和功能点的独立实现文档，并通过严格质量检查。"
+  short_description: "生成、查询与维护 v7 中文分层工程知识库，含四阶段引导与严格质量门禁"
+  default_prompt: "使用 $campus-repo-knowledge 按建库→调查→回填→门禁修复四阶段为当前仓库生成 v7 中文分层知识库：模块总览仅做地图、专题采用中文业务命名、一条链路只写一处，并运行 doctor 至 0 错误 0 警告。"
