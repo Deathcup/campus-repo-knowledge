@@ -1,0 +1,438 @@
+{
+  "skill": "campus-repo-knowledge",
+  "schema_version": 7,
+  "generated_at": "2026-12-26 12:16:32",
+  "total_score": 100.0,
+  "grade": "S / 卓越 (Excellence)",
+  "veto_violations": [],
+  "dimensions": [
+    {
+      "id": "A_static_quality",
+      "name": "Skill 静态规范与上下文工程健康度",
+      "max": 15.0,
+      "score": 15.0,
+      "checks": [
+        {
+          "id": "A-01",
+          "name": "SKILL.md Frontmatter 规范且精简（≤150 行）",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "行数=86，frontmatter=有效"
+        },
+        {
+          "id": "A-02",
+          "name": "四阶段独立 reference（建库/调查/回填/门禁修复）均含 6 要素",
+          "max": 4.0,
+          "score": 4.0,
+          "detail": "bootstrap.md:6/6；module-research.md:6/6；writing-guide.md:6/6；doctor-repair.md:6/6"
+        },
+        {
+          "id": "A-03",
+          "name": "<skill> 路径统一定义与命令失败最小回退表",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "<skill>定义覆盖 5/5 文件，回退关键项 6/6"
+        },
+        {
+          "id": "A-04",
+          "name": "doctor-repair.md 错误类型分流完整度与禁止伪过关声明",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "完整 5 要素分流类=17（目标≥16），伪过关禁令=有"
+        },
+        {
+          "id": "A-05",
+          "name": "Skill 内部引用零断链且命令已移除过时 doctor --strict",
+          "max": 2.0,
+          "score": 2.0,
+          "detail": "断链=0，过时 --strict 命令=0"
+        }
+      ]
+    },
+    {
+      "id": "B_trigger_routing",
+      "name": "触发精准度与任务路由评测",
+      "max": 15.0,
+      "score": 15.0,
+      "metrics": {
+        "tp": 12,
+        "fp": 0,
+        "tn": 8,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "route_accuracy": 1.0,
+        "stage_ref_accuracy": 1.0
+      },
+      "checks": [
+        {
+          "id": "B-01",
+          "name": "20 条正负例触发 F1",
+          "max": 9.0,
+          "score": 9.0,
+          "detail": "TP=12, FP=0, TN=8, FN=0, Precision=100.0%, Recall=100.0%, F1=100.0%"
+        },
+        {
+          "id": "B-02",
+          "name": "12 条正例任务路由准确率",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "命中 12/12"
+        },
+        {
+          "id": "B-03",
+          "name": "阶段 Reference 精确分派率",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "命中 7/7"
+        }
+      ]
+    },
+    {
+      "id": "C_lifecycle_engineering",
+      "name": "全生命周期脚本工程能力",
+      "max": 25.0,
+      "score": 25.0,
+      "checks": [
+        {
+          "id": "LC-01",
+          "name": "首次 init 生成 v7 中文布局与工作区四目录",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "schema=7 且中文工作区四目录齐全"
+        },
+        {
+          "id": "LC-02",
+          "name": "四维 module-map.json 生效（中文服务名、组/模块决定前后端形态、公共库合并与文件数累加、额外脚本目录）",
+          "max": 5.0,
+          "score": 5.0,
+          "detail": "合并后设备服务文件数=6，组层自动切换前后端形态"
+        },
+        {
+          "id": "LC-03",
+          "name": "单模块平铺与多模块分层并存（无空组、无多余服务总览）",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "单模块平铺、多模块服务总览、公共库与脚本目录全部达标"
+        },
+        {
+          "id": "LC-04",
+          "name": "scan --update 严格幂等（不覆盖人工文档 + 已中文改名专题不回潮 post-*/page-*）",
+          "max": 4.0,
+          "score": 4.0,
+          "detail": "人工文档 0 覆盖，已中文改名专题 0 骨架回潮"
+        },
+        {
+          "id": "LC-05",
+          "name": "upgrade-layout 只检测旧布局并打印迁移指引，绝不自动迁移或删除",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "exit=1，旧文件完整保留且输出迁移指引"
+        },
+        {
+          "id": "LC-06",
+          "name": "new-feature / archive / sync 正确落入工作区/需求档案与工作区/同步收件箱",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "需求档案四件套、归档追加与同步收件箱均命中 工作区/ 路径"
+        },
+        {
+          "id": "LC-07",
+          "name": "完整达标知识库通过 doctor 严格门禁（0 错误 0 警告，--strict 兼容）",
+          "max": 2.0,
+          "score": 2.0,
+          "detail": "doctor exit=0 (错误 0，警告 0), --strict exit=0"
+        },
+        {
+          "id": "LC-08",
+          "name": "纯标准库与零外部依赖校验（scripts/repo_knowledge.py 仅导入标准库）",
+          "max": 2.0,
+          "score": 2.0,
+          "detail": "导入模块数=11，第三方依赖=0"
+        }
+      ]
+    },
+    {
+      "id": "D_doctor_mutation",
+      "name": "doctor 门禁缺陷拦截召回率与抗误报率",
+      "max": 25.0,
+      "score": 25.0,
+      "metrics": {
+        "fault_caught": 17,
+        "fault_total": 17,
+        "recall": 1.0,
+        "anti_fp_passed": 3,
+        "anti_fp_total": 3,
+        "fpr": 0.0
+      },
+      "checks": [
+        {
+          "id": "D-01",
+          "name": "17 类真实缺陷注入召回率（Recall）",
+          "max": 20.0,
+          "score": 20.0,
+          "detail": "拦截 17/17（Recall=100.0%）"
+        },
+        {
+          "id": "D-02",
+          "name": "3 类边界场景抗误报率（1 - FPR）",
+          "max": 5.0,
+          "score": 5.0,
+          "detail": "零误报通过 3/3（FPR=0.0%）"
+        }
+      ],
+      "fault_details": [
+        {
+          "id": "FLT-01",
+          "category": "旧布局残留",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-02",
+          "category": "占位词与模板变量残留",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-03",
+          "category": "根总览缺章节或漏链服务",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-04",
+          "category": "服务总览缺章节或漏链模块",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-05",
+          "category": "映射外孤立模块目录",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-06",
+          "category": "模块总览缺少 4 节之一",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-07",
+          "category": "模块总览超过 12000 非空白字符上限",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-08",
+          "category": "模块总览总体流程少于 3 步",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-09",
+          "category": "模块总览未链接同目录专题",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-10",
+          "category": "实现细节导航描述笼统",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-11",
+          "category": "post-*/page-* 骨架名未重命名",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-12",
+          "category": "非中文专题名",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-13",
+          "category": "缺少必备文档（接口速查.md / 组件与状态.md）",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-14",
+          "category": "专题过短（接口速查<400 / 专题<1200）与证据不足（<3）",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-15",
+          "category": "核心接口缺少逐字段语义表 / 前端缺组件树",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-16",
+          "category": "实现链路少于 2 个文件#符号锚点",
+          "caught": true,
+          "exit_code": 1
+        },
+        {
+          "id": "FLT-17",
+          "category": "写接口/页面覆盖缺口与相对路径坏链",
+          "caught": true,
+          "exit_code": 1
+        }
+      ],
+      "afp_details": [
+        {
+          "id": "AFP-01",
+          "name": "代码块内的示例 Markdown 链接不误报坏链",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "id": "AFP-02",
+          "name": "正常标识符含子串（AUTODOC / METHOD_STATE）不误报 TODO/TBD",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "id": "AFP-03",
+          "name": "URL 编码中文链接与写明“无持久化”的数据模型文档不误报",
+          "passed": true,
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "id": "E_progressive_qa",
+      "name": "渐进查询命中率与上下文压缩效率",
+      "max": 10.0,
+      "score": 10.0,
+      "metrics": {
+        "nav_hit_rate": 1.0,
+        "fact_and_anchor_rate": 1.0,
+        "avg_docs_loaded": 4.75,
+        "total_repo_source_files": 15,
+        "file_reduction_ratio": 0.6833
+      },
+      "checks": [
+        {
+          "id": "E-01",
+          "name": "8 题渐进导航 Top-2 命中率",
+          "max": 4.0,
+          "score": 4.0,
+          "detail": "命中 8/8（100.0%）"
+        },
+        {
+          "id": "E-02",
+          "name": "命中路径事实与源码锚点全覆盖率",
+          "max": 4.0,
+          "score": 4.0,
+          "detail": "全覆盖 8/8（100.0%）"
+        },
+        {
+          "id": "E-03",
+          "name": "渐进加载上下文收敛度",
+          "max": 2.0,
+          "score": 2.0,
+          "detail": "平均仅读 4.8 份导航文档即可定位精确锚点（对比全仓 15 个源码文件，缩减 68.3%）"
+        }
+      ],
+      "case_details": [
+        {
+          "id": "QA-01",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 4
+        },
+        {
+          "id": "QA-02",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 4
+        },
+        {
+          "id": "QA-03",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 4
+        },
+        {
+          "id": "QA-04",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 8
+        },
+        {
+          "id": "QA-05",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 5
+        },
+        {
+          "id": "QA-06",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 5
+        },
+        {
+          "id": "QA-07",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 4
+        },
+        {
+          "id": "QA-08",
+          "nav_hit": true,
+          "fact_and_anchor_hit": true,
+          "docs_loaded": 4
+        }
+      ]
+    },
+    {
+      "id": "F_evolution_closure",
+      "name": "评测驱动演进闭环（v5 → v7 量化增益）",
+      "max": 10.0,
+      "score": 10.0,
+      "comparison": {
+        "v5_skill_lines": 118,
+        "v7_skill_lines": 86,
+        "v5_tests": 7,
+        "v7_tests": 18,
+        "v5_schema": 5,
+        "v7_schema": 7,
+        "v5_stage_refs": 0,
+        "v7_stage_refs": 4,
+        "v5_repair_categories": 0,
+        "v7_repair_categories": 17
+      },
+      "checks": [
+        {
+          "id": "F-01",
+          "name": "入口瘦身与四阶段解耦（v5 17 步混排 → v7 4 份独立阶段参考）",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "SKILL.md 118 行 → 86 行；阶段独立 reference 0 → 4 份"
+        },
+        {
+          "id": "F-02",
+          "name": "单元测试与门禁规则扩容",
+          "max": 3.0,
+          "score": 3.0,
+          "detail": "单测数 7 → 18（+11）；Schema v5 → v7"
+        },
+        {
+          "id": "F-03",
+          "name": "内置可复现评测集与评测引擎闭环",
+          "max": 4.0,
+          "score": 4.0,
+          "detail": "建立 6 维 100 分 Rubric + 20 触发例 + 8 生命周期 + 17 缺陷注入 + 8 问答基准"
+        }
+      ]
+    }
+  ]
+}

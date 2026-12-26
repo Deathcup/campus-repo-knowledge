@@ -1,0 +1,6 @@
+<project>
+  <artifactId>upgrade-platform</artifactId>
+  <dependencies>
+    <dependency><artifactId>shared-auth</artifactId></dependency>
+  </dependencies>
+</project>

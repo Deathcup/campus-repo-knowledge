@@ -1,0 +1,89 @@
+{
+  "dataset": "lifecycle_engineering_v1",
+  "fixture": "eval/fixtures/smart-campus-mini",
+  "description": "8 个全生命周期工程自动化测试场景，在隔离临时沙箱中真实调用 skill/scripts/repo_knowledge.py 验证核心功能与安全边界。",
+  "module_map_fixture": {
+    "system-names": {
+      "device-service": "设备管理服务",
+      "upgrade-platform": "设备升级服务",
+      "shared-auth": "公共鉴权组件库"
+    },
+    "systems": {
+      "device-service": {
+        "Device": "设备台账",
+        "common": "设备台账"
+      },
+      "upgrade-platform": {
+        "task": "后端/任务调度",
+        "audit": "后端/升级审计",
+        "console": "前端/升级控制台"
+      },
+      "shared-auth": {
+        "auth": "租户鉴权"
+      }
+    },
+    "system-merges": {
+      "device-common": "device-service"
+    },
+    "extra-systems": {
+      "ops-scripts": {
+        "name": "运维发布脚本",
+        "kind": "general",
+        "root": "ops",
+        "modules": {
+          "灰度发布": ["ops/rollout.sh"]
+        }
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "id": "LC-01",
+      "name": "首次 init 生成 v7 中文布局与工作区四目录",
+      "points": 3,
+      "check": "init_v7_layout"
+    },
+    {
+      "id": "LC-02",
+      "name": "四维 module-map.json 生效（中文服务名、组/模块决定前后端形态、公共库合并与文件数累加、额外脚本目录）",
+      "points": 5,
+      "check": "four_dimension_module_map"
+    },
+    {
+      "id": "LC-03",
+      "name": "单模块平铺与多模块分层并存（无空组、无多余服务总览）",
+      "points": 3,
+      "check": "single_and_multi_layout"
+    },
+    {
+      "id": "LC-04",
+      "name": "scan --update 严格幂等（不覆盖人工文档 + 已中文改名专题不回潮 post-*/page-*）",
+      "points": 4,
+      "check": "scan_idempotent_no_regression"
+    },
+    {
+      "id": "LC-05",
+      "name": "upgrade-layout 只检测旧布局并打印迁移指引，绝不自动迁移或删除",
+      "points": 3,
+      "check": "upgrade_layout_safe_boundary"
+    },
+    {
+      "id": "LC-06",
+      "name": "new-feature / archive / sync 正确落入工作区/需求档案与工作区/同步收件箱",
+      "points": 3,
+      "check": "workspace_maintenance_commands"
+    },
+    {
+      "id": "LC-07",
+      "name": "完整达标知识库通过 doctor 严格门禁（0 错误 0 警告，--strict 兼容）",
+      "points": 2,
+      "check": "clean_doctor_pass"
+    },
+    {
+      "id": "LC-08",
+      "name": "纯标准库与零外部依赖校验（scripts/repo_knowledge.py 仅导入标准库）",
+      "points": 2,
+      "check": "stdlib_only"
+    }
+  ]
+}

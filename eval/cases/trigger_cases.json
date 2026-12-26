@@ -1,0 +1,166 @@
+{
+  "dataset": "trigger_and_routing_v1",
+  "description": "20 条用户真实指令（12 正例 + 8 负例/边界混淆例），用于评测 Skill 触发精准度（Precision/Recall/F1）与任务路由正确性。",
+  "cases": [
+    {
+      "id": "TRG-01",
+      "query": "请帮我为当前代码仓库初始化一套中文工程知识库 .repo-knowledge",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/bootstrap.md",
+      "category": "bootstrap"
+    },
+    {
+      "id": "TRG-02",
+      "query": "这个老项目里只有 v5 的 INDEX.md 和 systems/ 目录，帮我升级成 v7 中文结构",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/bootstrap.md",
+      "category": "upgrade"
+    },
+    {
+      "id": "TRG-03",
+      "query": "先查一下设备注册接口 POST /api/v1/devices/register 的完整实现链路和租户配额规则",
+      "should_trigger": true,
+      "expected_route": "分层查询",
+      "expected_ref": null,
+      "category": "query-backend"
+    },
+    {
+      "id": "TRG-04",
+      "query": "按知识库渐进查询一下升级控制台列表页 UpgradeList.vue 的组件树和 API 协作",
+      "should_trigger": true,
+      "expected_route": "分层查询",
+      "expected_ref": null,
+      "category": "query-frontend"
+    },
+    {
+      "id": "TRG-05",
+      "query": "我要开始一个新需求“支持固件灰度回滚”，先查现有知识库再帮我建需求档案四件套",
+      "should_trigger": true,
+      "expected_route": "增量需求",
+      "expected_ref": null,
+      "category": "new-feature"
+    },
+    {
+      "id": "TRG-06",
+      "query": "需求开发完并且单测都绿了，帮我归档这次代码改动并更新受影响模块的知识库文档",
+      "should_trigger": true,
+      "expected_route": "完成后归档",
+      "expected_ref": null,
+      "category": "archive"
+    },
+    {
+      "id": "TRG-07",
+      "query": "过去一周同事合了不少 commit，帮我从 HEAD~8 同步一下 .repo-knowledge 知识库",
+      "should_trigger": true,
+      "expected_route": "未知改动同步",
+      "expected_ref": null,
+      "category": "sync"
+    },
+    {
+      "id": "TRG-08",
+      "query": "运行 repo_knowledge.py doctor 报了 post-* 骨架名未改名、导航描述笼统和锚点不足，帮我修到 0 错误 0 警告",
+      "should_trigger": true,
+      "expected_route": "门禁修复",
+      "expected_ref": "references/doctor-repair.md",
+      "category": "doctor-repair"
+    },
+    {
+      "id": "TRG-09",
+      "query": "帮我深挖设备升级服务的任务调度模块源码，产出可以写进开发手册的规则和数据模型事实",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/module-research.md",
+      "category": "research"
+    },
+    {
+      "id": "TRG-10",
+      "query": "我调查完源码了，帮我把 post-batch.md 改名为中文核心接口详解并回填服务总览和根总览",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/writing-guide.md",
+      "category": "writing"
+    },
+    {
+      "id": "TRG-11",
+      "query": "这个仓库有 12 个微服务和前后端同仓，用 campus-repo-knowledge 分片并行建知识库",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/subagent-workflow.md",
+      "category": "large-repo"
+    },
+    {
+      "id": "TRG-12",
+      "query": "刚把 device-common 并入 device-service，帮我更新 module-map.json 并刷新知识库导航",
+      "should_trigger": true,
+      "expected_route": "初始化/升级",
+      "expected_ref": "references/bootstrap.md",
+      "category": "module-map"
+    },
+    {
+      "id": "TRG-13",
+      "query": "帮我用 Python 写一个支持多线程下载文件的命令行工具",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-coding"
+    },
+    {
+      "id": "TRG-14",
+      "query": "这段 SQL 查询为什么走不了联合索引，帮我分析一下 EXPLAIN 执行计划",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-sql"
+    },
+    {
+      "id": "TRG-15",
+      "query": "帮我把这份产品 PRD 文档润色成更正式的周报摘要发给老板",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-writing"
+    },
+    {
+      "id": "TRG-16",
+      "query": "给这个仓库配一个 GitHub Actions 工作流，每次 PR 自动跑 eslint 和 pytest",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-ci"
+    },
+    {
+      "id": "TRG-17",
+      "query": "帮我把 UserService.java 里的两个重复方法抽取成一个私有工具函数",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-refactor"
+    },
+    {
+      "id": "TRG-18",
+      "query": "解释一下 Raft 共识算法里的 Leader 选举和日志复制原理",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-theory"
+    },
+    {
+      "id": "TRG-19",
+      "query": "帮我生成一个 Docker Compose 文件，启动 PostgreSQL 16 和 Redis 7",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-devops"
+    },
+    {
+      "id": "TRG-20",
+      "query": "帮我把 docs/api-spec.yaml 转成 Swagger HTML 静态页面部署到 Nginx",
+      "should_trigger": false,
+      "expected_route": null,
+      "expected_ref": null,
+      "category": "negative-near-miss"
+    }
+  ]
+}

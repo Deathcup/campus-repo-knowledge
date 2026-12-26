@@ -1537,6 +1537,9 @@ def command_context(args: argparse.Namespace) -> None:
         module_candidates.sort(key=lambda x: (-x[0], x[1].as_posix()))
 
         picked_modules = [x for x in module_candidates if x[0] > 0][: args.limit] or module_candidates[:1]
+        # 若第一命中模块显著领先第二模块，收敛为仅加载第一模块，避免把无关兄弟模块拉入上下文
+        if len(picked_modules) >= 2 and picked_modules[0][0] >= picked_modules[1][0] * 1.5:
+            picked_modules = picked_modules[:1]
         for mod_score, mod_ov in picked_modules:
             print(f"{step}\t模块总览\t{rel(mod_ov, repo)}\t匹配分 {mod_score}；先看边界、术语、总体流程与实现细节导航")
             topics = [
@@ -1623,7 +1626,9 @@ def check_vague_nav_descriptions(nav_body: str, doc_rel: str, warnings: list[str
             continue
         desc = cells[1]
         compact_desc = re.sub(r"\s+", "", desc)
-        if len(compact_desc) < 8 or any(phrase in desc for phrase in VAGUE_NAV_PHRASES):
+        stripped = re.sub(r"[。，；,.!！?？：:\s]+", "", desc)
+        is_pure_vague = stripped in VAGUE_NAV_PHRASES or (len(compact_desc) < 18 and any(phrase in desc for phrase in VAGUE_NAV_PHRASES))
+        if len(compact_desc) < 8 or is_pure_vague:
             warnings.append(f"{doc_rel} 实现细节导航描述过于笼统（`{cells[0]}` -> `{desc}`），需写明具体业务问题")
 
 

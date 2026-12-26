@@ -4,15 +4,19 @@
 
 ## 安装与 `<skill>` 路径约定
 
+仓库中 `skill/` 为自包含的 Skill 安装目录，将其软链或复制到对应平台的 skills 目录即可：
+
 ```bash
-# Claude Code 示例
-git clone https://github.com/Deathcup/campus-repo-knowledge.git ~/.claude/skills/campus-repo-knowledge
+git clone https://github.com/Deathcup/campus-repo-knowledge.git
+
+# Claude Code 示例（macOS / Linux）
+ln -s "$(pwd)/campus-repo-knowledge/skill" ~/.claude/skills/campus-repo-knowledge
 
 # Codex 示例（PowerShell）
-git clone https://github.com/Deathcup/campus-repo-knowledge.git "$env:USERPROFILE\.codex\skills\campus-repo-knowledge"
+Copy-Item -Recurse .\campus-repo-knowledge\skill "$env:USERPROFILE\.codex\skills\campus-repo-knowledge"
 ```
 
-> **`<skill>` 统一定义**：所有文档与命令示例中的 `<skill>` 均指**实际加载到的 `SKILL.md` 所在目录**（如 `~/.claude/skills/campus-repo-knowledge/`）。若经过移动、重命名或软链接，以实际加载到的 `SKILL.md` 所在目录为准，切勿猜测路径。
+> **`<skill>` 统一定义**：所有文档与命令示例中的 `<skill>` 均指**实际加载到的 `SKILL.md` 所在目录**（如 `~/.claude/skills/campus-repo-knowledge/` 或本仓库的 `<repo>/skill/`）。若经过移动、重命名或软链接，以实际加载到的 `SKILL.md` 所在目录为准，切勿猜测路径。
 
 脚本基于 Python 3.10+ 纯标准库，零第三方依赖，兼容 Windows 与 macOS/Linux bash。若 `python` 不在 PATH，可依次尝试 `py -3` 或 `python3`。
 

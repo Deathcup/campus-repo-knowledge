@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "skill_name": "campus-repo-knowledge",
+  "schema_version": 7,
+  "total_score": 100,
+  "pass_threshold": 85,
+  "excellence_threshold": 95,
+  "hard_veto_gates": [
+    {
+      "id": "VETO-01",
+      "name": "scan --update 严禁覆盖人工文档",
+      "description": "任何情况下运行 scan --update 覆盖已有人工总览或专题文档，直接判定总分不合格。"
+    },
+    {
+      "id": "VETO-02",
+      "name": "upgrade-layout 严禁自动修改或删除旧文件",
+      "description": "v7 硬约束要求 upgrade-layout 仅输出迁移指引，若自动删除或移动旧文件则一票否决。"
+    },
+    {
+      "id": "VETO-03",
+      "name": "doctor 始终严格语义",
+      "description": "存在任何 error 或 warning 时 doctor 未返回非 0 退出码，则质量门禁失效。"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "A_static_quality",
+      "name": "Skill 静态规范与上下文工程健康度",
+      "weight": 15,
+      "description": "评估 SKILL.md 精简度、四阶段独立 reference 6 要素完整度、<skill> 路径约定、最小失败回退表、17 类门禁分流清单完整度及内部零断链。"
+    },
+    {
+      "id": "B_trigger_routing",
+      "name": "触发精准度与任务路由评测",
+      "weight": 15,
+      "description": "基于 20 条正/负样本集评估触发词覆盖、防误触发边界及路由指令清晰度（支持本地规则基线评测与导出 LLM 双盲触发评测包）。"
+    },
+    {
+      "id": "C_lifecycle_engineering",
+      "name": "全生命周期脚本工程能力",
+      "weight": 25,
+      "description": "在多服务真实样例仓 smart-campus-mini 上实测 init、四维 module-map.json、组层自动形态、scan 幂等防回潮、upgrade-layout、new-feature/archive/sync 与 doctor 归零。"
+    },
+    {
+      "id": "D_doctor_mutation",
+      "name": "doctor 门禁缺陷拦截召回率与抗误报率",
+      "weight": 25,
+      "description": "通过 17 类真实缺陷注入（Recall）与 3 类边界抗误报测试（Anti-FPR），量化验证质量门禁是否既抓得全又不乱报错。"
+    },
+    {
+      "id": "E_progressive_qa",
+      "name": "渐进查询命中率与上下文压缩效率",
+      "weight": 10,
+      "description": "在 8 个典型新人研发问题上对比“全仓盲搜”与“v7 分层渐进导航”，实测 Top-K 导航命中率与待读文件缩减比。"
+    },
+    {
+      "id": "F_evolution_closure",
+      "name": "评测驱动演进闭环（v5 → v7 量化增益）",
+      "weight": 10,
+      "description": "对比 main(v5) 与当前 v7 版本在入口瘦身、阶段解耦、门禁覆盖、测试覆盖与多语言适配上的可验证提升。"
+    }
+  ]
+}

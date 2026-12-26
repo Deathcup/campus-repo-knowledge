@@ -1,0 +1,7 @@
+<project>
+  <artifactId>device-service</artifactId>
+  <dependencies>
+    <dependency><artifactId>device-common</artifactId></dependency>
+    <dependency><artifactId>shared-auth</artifactId></dependency>
+  </dependencies>
+</project>

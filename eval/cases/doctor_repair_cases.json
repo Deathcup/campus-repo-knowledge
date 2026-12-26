@@ -1,0 +1,142 @@
+{
+  "dataset": "doctor_fault_injection_v1",
+  "description": "17 类缺陷注入（验证 Recall）+ 3 类抗误报测试（验证 Anti-FPR），每类与 references/doctor-repair.md 编号条目一一对应。",
+  "fault_cases": [
+    {
+      "id": "FLT-01",
+      "category": "旧布局残留",
+      "repair_ref": "references/doctor-repair.md#1-旧布局残留",
+      "expected_pattern": "旧布局残留",
+      "mutation": "inject_legacy_index"
+    },
+    {
+      "id": "FLT-02",
+      "category": "占位词与模板变量残留",
+      "repair_ref": "references/doctor-repair.md#2-占位词--模板变量残留",
+      "expected_pattern": "含禁止占位/模板残留",
+      "mutation": "inject_placeholders"
+    },
+    {
+      "id": "FLT-03",
+      "category": "根总览缺章节或漏链服务",
+      "repair_ref": "references/doctor-repair.md#3-根总览--服务总览缺章节过浅或漏链",
+      "expected_pattern": "未链接服务入口",
+      "mutation": "break_root_overview"
+    },
+    {
+      "id": "FLT-04",
+      "category": "服务总览缺章节或漏链模块",
+      "repair_ref": "references/doctor-repair.md#3-根总览--服务总览缺章节过浅或漏链",
+      "expected_pattern": "未链接下属模块",
+      "mutation": "break_service_overview"
+    },
+    {
+      "id": "FLT-05",
+      "category": "映射外孤立模块目录",
+      "repair_ref": "references/doctor-repair.md#4-导航缺失模块--映射外孤立模块或孤立服务总览",
+      "expected_pattern": "孤立模块",
+      "mutation": "inject_orphan_module"
+    },
+    {
+      "id": "FLT-06",
+      "category": "模块总览缺少 4 节之一",
+      "repair_ref": "references/doctor-repair.md#5-模块-总览md-缺章节过薄或超-12000-字符上限",
+      "expected_pattern": "缺少章节：业务术语",
+      "mutation": "remove_overview_section"
+    },
+    {
+      "id": "FLT-07",
+      "category": "模块总览超过 12000 非空白字符上限",
+      "repair_ref": "references/doctor-repair.md#5-模块-总览md-缺章节过薄或超-12000-字符上限",
+      "expected_pattern": "超过 12000 上限",
+      "mutation": "bloat_module_overview"
+    },
+    {
+      "id": "FLT-08",
+      "category": "模块总览总体流程少于 3 步",
+      "repair_ref": "references/doctor-repair.md#11-总体流程--实现链路步骤不足",
+      "expected_pattern": "总体流程少于 3 个编号步骤",
+      "mutation": "shrink_overview_flow"
+    },
+    {
+      "id": "FLT-09",
+      "category": "模块总览未链接同目录专题",
+      "repair_ref": "references/doctor-repair.md#6-模块-总览md-未链接同目录专题",
+      "expected_pattern": "未链接同目录专题",
+      "mutation": "unlink_sibling_topic"
+    },
+    {
+      "id": "FLT-10",
+      "category": "实现细节导航描述笼统",
+      "repair_ref": "references/doctor-repair.md#7-实现细节导航描述笼统",
+      "expected_pattern": "实现细节导航描述过于笼统",
+      "mutation": "vague_nav_description"
+    },
+    {
+      "id": "FLT-11",
+      "category": "post-*/page-* 骨架名未重命名",
+      "repair_ref": "references/doctor-repair.md#8-post---page--骨架命名未重命名error",
+      "expected_pattern": "仍使用骨架文件名",
+      "mutation": "leave_skeleton_filename"
+    },
+    {
+      "id": "FLT-12",
+      "category": "非中文专题名",
+      "repair_ref": "references/doctor-repair.md#9-非中文专题名warn",
+      "expected_pattern": "专题文件名不含中文",
+      "mutation": "add_english_topic_name"
+    },
+    {
+      "id": "FLT-13",
+      "category": "缺少必备文档（接口速查.md / 组件与状态.md）",
+      "repair_ref": "references/doctor-repair.md#10-缺少-接口速查md--组件与状态md-或专题总数不足",
+      "expected_pattern": "缺少必备文档",
+      "mutation": "delete_mandatory_docs"
+    },
+    {
+      "id": "FLT-14",
+      "category": "专题过短（接口速查<400 / 专题<1200）与证据不足（<3）",
+      "repair_ref": "references/doctor-repair.md#12-专题过短--源码证据不足",
+      "expected_pattern": "内容过短",
+      "mutation": "shorten_quickref_and_evidence"
+    },
+    {
+      "id": "FLT-15",
+      "category": "核心接口缺少逐字段语义表 / 前端缺组件树",
+      "repair_ref": "references/doctor-repair.md#13-表格缺失",
+      "expected_pattern": "缺少逐字段请求/响应业务语义表",
+      "mutation": "strip_interface_table"
+    },
+    {
+      "id": "FLT-16",
+      "category": "实现链路少于 2 个文件#符号锚点",
+      "repair_ref": "references/doctor-repair.md#15-文件符号-锚点不足",
+      "expected_pattern": "少于 2 个 `文件#符号` 锚点",
+      "mutation": "strip_symbol_anchors"
+    },
+    {
+      "id": "FLT-17",
+      "category": "写接口/页面覆盖缺口与相对路径坏链",
+      "repair_ref": "references/doctor-repair.md#16-端点--页面覆盖缺口",
+      "expected_pattern": "包含坏链",
+      "mutation": "inject_coverage_gap_and_broken_link"
+    }
+  ],
+  "anti_false_positive_cases": [
+    {
+      "id": "AFP-01",
+      "name": "代码块内的示例 Markdown 链接不误报坏链",
+      "mutation": "add_fenced_code_example_link"
+    },
+    {
+      "id": "AFP-02",
+      "name": "正常标识符含子串（AUTODOC / METHOD_STATE）不误报 TODO/TBD",
+      "mutation": "add_benign_identifier_substrings"
+    },
+    {
+      "id": "AFP-03",
+      "name": "URL 编码中文链接与写明“无持久化”的数据模型文档不误报",
+      "mutation": "add_urlencoded_chinese_link"
+    }
+  ]
+}

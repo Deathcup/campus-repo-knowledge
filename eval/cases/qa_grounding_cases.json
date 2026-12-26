@@ -1,0 +1,99 @@
+{
+  "dataset": "progressive_qa_grounding_v1",
+  "fixture": "eval/fixtures/smart-campus-mini",
+  "description": "8 个典型新人研发与排障问题，用于评测 v7 分层渐进查询的导航命中率、上下文文件缩减比，以及端到端 LLM 问答的事实证据准确度。",
+  "cases": [
+    {
+      "id": "QA-01",
+      "question": "设备注册接口 POST /api/v1/devices/register 的租户设备配额上限是多少，写库后会发什么事件？",
+      "expected_service": "设备管理服务",
+      "expected_topic_contains": "设备注册",
+      "expected_anchors": [
+        "device-service/src/main/java/com/campus/device/controller/DeviceController.java#register",
+        "device-service/src/main/java/com/campus/device/service/DeviceService.java#registerDevice"
+      ],
+      "key_facts": ["单租户最多 5000 台设备", "序列号唯一性校验", "写入 device_inventory 表", "发布 DeviceRegisteredEvent"],
+      "fact_tokens": ["5000", "唯一性", "device_inventory", "DeviceRegisteredEvent"]
+    },
+    {
+      "id": "QA-02",
+      "question": "哪些状态的设备允许调用 DELETE /api/v1/devices/{deviceId} 下线，运行中设备会返回什么状态码？",
+      "expected_service": "设备管理服务",
+      "expected_topic_contains": "设备下线",
+      "expected_anchors": [
+        "device-service/src/main/java/com/campus/device/controller/DeviceController.java#decommission",
+        "device-service/src/main/java/com/campus/device/service/DeviceService.java#decommissionDevice"
+      ],
+      "key_facts": ["仅允许 OFFLINE 或 FAULT 状态", "RUNNING 状态返回 409"],
+      "fact_tokens": ["OFFLINE", "FAULT", "RUNNING", "409"]
+    },
+    {
+      "id": "QA-03",
+      "question": "设备序列号格式校验规则是什么，代码合并进了哪个服务？",
+      "expected_service": "设备管理服务",
+      "expected_topic_contains": "业务规则",
+      "expected_anchors": [
+        "device-common/src/main/java/com/campus/device/common/SerialNumberValidator.java#isValidSn"
+      ],
+      "key_facts": ["正则 ^CMP-[A-Z0-9]{8}$", "device-common 通过 system-merges 归入设备管理服务"],
+      "fact_tokens": ["^CMP-[A-Z0-9]{8}$", "device-common", "system-merges", "设备管理服务"]
+    },
+    {
+      "id": "QA-04",
+      "question": "批量升级任务 POST /api/v1/upgrades/batch 每批最多支持多少台设备，需要校验什么固件信息？",
+      "expected_service": "设备升级服务",
+      "expected_topic_contains": "发起批量升级",
+      "expected_anchors": [
+        "upgrade-platform/src/main/java/com/campus/upgrade/task/UpgradeTaskController.java#createBatchUpgrade",
+        "upgrade-platform/src/main/java/com/campus/upgrade/task/UpgradeTaskService.java#scheduleBatch"
+      ],
+      "key_facts": ["每批最多 50 台设备", "校验固件 SHA256 签名与灰度开关"],
+      "fact_tokens": ["50", "SHA256", "灰度开关"]
+    },
+    {
+      "id": "QA-05",
+      "question": "升级审计导出接口 POST /api/v1/upgrade-audit/export 属于哪个模块，入口方法是什么？",
+      "expected_service": "设备升级服务",
+      "expected_topic_contains": "导出升级审计",
+      "expected_anchors": [
+        "upgrade-platform/src/main/java/com/campus/upgrade/audit/UpgradeAuditController.java#exportAudit"
+      ],
+      "key_facts": ["归属 设备升级服务/后端/升级审计", "UpgradeAuditController#exportAudit"],
+      "fact_tokens": ["升级审计", "UpgradeAuditController", "exportAudit"]
+    },
+    {
+      "id": "QA-06",
+      "question": "升级控制台前端页面 UpgradeList.vue 包含哪些核心业务组件，如何拉取任务列表？",
+      "expected_service": "设备升级服务",
+      "expected_topic_contains": "升级任务列表页",
+      "expected_anchors": [
+        "upgrade-platform/src/views/console/UpgradeList.vue",
+        "upgrade-platform/src/api/console/upgrade.ts#fetchUpgradeTasks"
+      ],
+      "key_facts": ["BatchFilterBar 与 TaskTable 组件", "通过 fetchUpgradeTasks 调用 GET /api/v1/upgrades/tasks"],
+      "fact_tokens": ["BatchFilterBar", "TaskTable", "fetchUpgradeTasks", "GET /api/v1/upgrades/tasks"]
+    },
+    {
+      "id": "QA-07",
+      "question": "多服务共用的 JWT 租户鉴权能力在哪个目录维护，失败返回什么状态码？",
+      "expected_service": "公共鉴权组件库",
+      "expected_topic_contains": "能力详解",
+      "expected_anchors": [
+        "shared-auth/src/main/java/com/campus/auth/TenantTokenVerifier.java#verifyJwt"
+      ],
+      "key_facts": ["独立公共组件库目录 公共鉴权组件库/", "校验签名/过期时间/租户声明，失败抛 401/403"],
+      "fact_tokens": ["公共鉴权组件库", "TenantTokenVerifier", "401", "403"]
+    },
+    {
+      "id": "QA-08",
+      "question": "smart-campus-mini 的灰度发布脚本在哪个路径，发布前先做什么校验？",
+      "expected_service": "运维发布脚本",
+      "expected_topic_contains": "能力详解",
+      "expected_anchors": [
+        "ops/rollout.sh"
+      ],
+      "key_facts": ["通过 extra-systems 纳入 运维发布脚本/", "校验镜像签名后按批次滚动重启"],
+      "fact_tokens": ["extra-systems", "ops/rollout.sh", "镜像签名", "滚动重启"]
+    }
+  ]
+}
